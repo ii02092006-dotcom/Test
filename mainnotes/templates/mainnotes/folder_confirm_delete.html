@@ -1,0 +1,31 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}Delete folder{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3><i class="fas fa-exclamation-triangle"></i> Deletion confirmation</h3>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the folder? <strong>"{{ folder.name }}"</strong>?</p>
+                <p class="text-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    ALERT! All Notes in this Folder will be deleted!
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Yes, delete folder
+                    </button>
+                    <a href="{% url 'mainnotes:folder_list' folder.id %}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}
+    {% if note %}Edit note{% else %}Новая заметка{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    {% if note %}
+                        <i class="fas fa-edit"></i> Edit note
+                    {% else %}
+                        <i class="fas fa-plus"></i> Create note
+                    {% endif %}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title *</label>
+                        <input type="text"
+                               class="form-control"
+                               id="title"
+                               name="title"
+                               value="{% if note %}{{ note.title }}{% endif %}"
+                               required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Content</label>
+                        <textarea class="form-control"
+                                  id="content"
+                                  name="content"
+                                  rows="10">{% if note %}{{ note.content }}{% endif %}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <a href="javascript:history.back()" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

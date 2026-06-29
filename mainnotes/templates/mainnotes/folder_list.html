@@ -1,0 +1,132 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}
+    {% if current_folder %}
+        {{ current_folder.name }}
+    {% else %}
+        Root
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+
+        <!-- ====== ХЛЕБНЫЕ КРОШКИ (навигация) ====== -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'mainnotes:folder_list' %}">
+                        <i class="fas fa-home"></i> Root
+                    </a>
+                </li>
+                {% for folder in breadcrumbs %}
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'mainnotes:folder_list' folder.id %}">
+                            {{ folder.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+                {% if current_folder %}
+                    <li class="breadcrumb-item active">{{ current_folder.name }}</li>
+                {% endif %}
+            </ol>
+        </nav>
+
+        <!-- ====== КНОПКИ ДЕЙСТВИЙ ====== -->
+        <div class="mb-4">
+            <!-- Создать заметку в текущей папке -->
+            <a href="{% url 'mainnotes:note_create' %}{% if current_folder %}?folder={{ current_folder.id }}{% endif %}"
+               class="btn btn-primary">
+                <i class="fas fa-plus"></i> New note
+            </a>
+
+            <!-- Создать папку внутри текущей -->
+            <a href="{% url 'mainnotes:folder_create' %}{% if current_folder %}?parent={{ current_folder.id }}{% endif %}"
+               class="btn btn-success">
+                <i class="fas fa-folder-plus"></i> New folder
+            </a>
+
+            <!-- Удалить текущую папку (если мы внутри папки) -->
+            {% if current_folder %}
+                <a href="{% url 'mainnotes:folder_delete' current_folder.id %}"
+                   class="btn btn-danger float-end">
+                    <i class="fas fa-trash"></i> Delete folder
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- ====== СПИСОК ПАПОК ====== -->
+        {% if folders %}
+            <h4><i class="fas fa-folder-open"></i> Folders</h4>
+            <div class="row mb-4">
+                {% for folder in folders %}
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-folder text-warning"></i>
+                                    <a href="{% url 'mainnotes:folder_list' folder.id %}"
+                                       class="text-decoration-none">
+                                        {{ folder.name }}
+                                    </a>
+                                </h5>
+                                <small class="text-muted">
+                                    Created: {{ folder.created_at|date:"d.m.Y H:i" }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- ====== СПИСОК ЗАМЕТОК ====== -->
+        {% if notes %}
+            <h4><i class="fas fa-sticky-note"></i> Notes</h4>
+            <div class="row">
+                {% for note in notes %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ note.title }}</h5>
+                                <p class="card-text text-muted">
+                                    {{ note.content|truncatewords:20 }}
+                                </p>
+                                <small class="text-muted">
+                                    Updated: {{ note.updated_at|date:"d.m.Y H:i" }}
+                                </small>
+                                <div class="mt-2">
+                                    <a href="{% url 'mainnotes:note_detail' note.id %}"
+                                       class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a href="{% url 'mainnotes:note_edit' note.id %}"
+                                       class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'mainnotes:note_delete' note.id %}"
+                                       class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- ====== ЕСЛИ НИЧЕГО НЕТ ====== -->
+        {% if not folders and not notes %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                There's nothing here yet.
+                <a href="{% url 'mainnotes:note_create' %}">Create first note</a>
+                or <a href="{% url 'mainnotes:folder_create' %}">Create folder</a>.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

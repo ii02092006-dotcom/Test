@@ -1,0 +1,57 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}All notes{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-list"></i> All my notes</h2>
+
+        {% if notes %}
+            <div class="row">
+                {% for note in notes %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ note.title }}</h5>
+                                <p class="card-text text-muted">
+                                    {{ note.content|truncatewords:20 }}
+                                </p>
+                                <small class="text-muted">
+                                    {% if note.folder %}
+                                        <i class="fas fa-folder"></i> {{ note.folder.name }}
+                                    {% else %}
+                                        <i class="fas fa-home"></i> Root
+                                    {% endif %}
+                                    <br>
+                                    Upgrated: {{ note.updated_at|date:"d.m.Y H:i" }}
+                                </small>
+                                <div class="mt-2">
+                                    <a href="{% url 'mainnotes:note_detail' note.id %}"
+                                       class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a href="{% url 'mainnotes:note_edit' note.id %}"
+                                       class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'mainnotes:note_delete' note.id %}"
+                                       class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                You don't have any notes yet
+                <a href="{% url 'mainnotes:note_create' %}">Create first note</a>.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

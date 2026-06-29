@@ -1,0 +1,40 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ note.title }}</h2>
+                <small class="text-muted">
+                    <i class="fas fa-calendar-plus"></i> Created: {{ note.created_at|date:"d.m.Y H:i" }}
+                    <br>
+                    <i class="fas fa-calendar-edit"></i> Updated: {{ note.updated_at|date:"d.m.Y H:i" }}
+                    <br>
+                    {% if note.folder %}
+                        <i class="fas fa-folder"></i> Folder: {{ note.folder.name }}
+                    {% else %}
+                        <i class="fas fa-home"></i> Root
+                    {% endif %}
+                </small>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ note.content|linebreaks }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'mainnotes:note_edit' note.id %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'mainnotes:note_delete' note.id %}" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+                <a href="javascript:history.back()" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}New folder{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-folder-plus"></i> Create new folder</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Folder name *</label>
+                        <input type="text"
+                               class="form-control"
+                               id="name"
+                               name="name"
+                               required>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-folder-plus"></i> Create
+                    </button>
+                    <a href="javascript:history.back()" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
