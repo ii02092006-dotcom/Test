@@ -11,8 +11,7 @@
 {% block content %}
 <div class="row">
     <div class="col-md-12">
-
-        <!-- ====== ХЛЕБНЫЕ КРОШКИ (навигация) ====== -->
+        <!-- Хлебные крошки -->
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
@@ -33,35 +32,31 @@
             </ol>
         </nav>
 
-        <!-- ====== КНОПКИ ДЕЙСТВИЙ ====== -->
+        <!-- Кнопки действий -->
         <div class="mb-4">
-            <!-- Создать заметку в текущей папке -->
             <a href="{% url 'mainnotes:note_create' %}{% if current_folder %}?folder={{ current_folder.id }}{% endif %}"
                class="btn btn-primary">
-                <i class="fas fa-plus"></i> New note
+                <i class="fas fa-plus"></i> New Note
             </a>
-
-            <!-- Создать папку внутри текущей -->
             <a href="{% url 'mainnotes:folder_create' %}{% if current_folder %}?parent={{ current_folder.id }}{% endif %}"
                class="btn btn-success">
-                <i class="fas fa-folder-plus"></i> New folder
+                <i class="fas fa-folder-plus"></i> New Folder
             </a>
 
-            <!-- Удалить текущую папку (если мы внутри папки) -->
             {% if current_folder %}
                 <a href="{% url 'mainnotes:folder_delete' current_folder.id %}"
                    class="btn btn-danger float-end">
-                    <i class="fas fa-trash"></i> Delete folder
+                    <i class="fas fa-trash"></i> Delete Folder
                 </a>
             {% endif %}
         </div>
 
-        <!-- ====== СПИСОК ПАПОК ====== -->
+        <!-- Папки -->
         {% if folders %}
             <h4><i class="fas fa-folder-open"></i> Folders</h4>
             <div class="row mb-4">
                 {% for folder in folders %}
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <div class="card h-100">
                             <div class="card-body">
                                 <h5 class="card-title">
@@ -81,12 +76,12 @@
             </div>
         {% endif %}
 
-        <!-- ====== СПИСОК ЗАМЕТОК ====== -->
+        <!-- Заметки -->
         {% if notes %}
             <h4><i class="fas fa-sticky-note"></i> Notes</h4>
             <div class="row">
                 {% for note in notes %}
-                    <div class="col-md-4 mb-3">
+                    <div class="col-md-6 mb-3">
                         <div class="card h-100">
                             <div class="card-body">
                                 <h5 class="card-title">{{ note.title }}</h5>
@@ -117,16 +112,15 @@
             </div>
         {% endif %}
 
-        <!-- ====== ЕСЛИ НИЧЕГО НЕТ ====== -->
+        <!-- Если ничего нет -->
         {% if not folders and not notes %}
             <div class="alert alert-info">
                 <i class="fas fa-info-circle"></i>
-                There's nothing here yet.
-                <a href="{% url 'mainnotes:note_create' %}">Create first note</a>
-                or <a href="{% url 'mainnotes:folder_create' %}">Create folder</a>.
+                Nothing here yet.
+                <a href="{% url 'mainnotes:note_create' %}">Create your first note</a>
+                or <a href="{% url 'mainnotes:folder_create' %}">create a folder</a>.
             </div>
         {% endif %}
-
     </div>
 </div>
 {% endblock %}

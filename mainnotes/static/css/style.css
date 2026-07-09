@@ -32,3 +32,83 @@
 textarea {
     font-family: 'Courier New', monospace;
 }
+
+/* Дерево папок */
+#folder-tree {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.folder-item {
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.folder-item:hover {
+    background-color: #f0f0f0;
+}
+
+.folder-item .toggle-icon {
+    width: 24px;
+    font-size: 12px;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    color: #6c757d;
+}
+
+.folder-item .toggle-icon:hover {
+    color: #0d6efd;
+}
+
+.folder-children {
+    list-style: none;
+    padding-left: 0;
+}
+
+.folder-children.collapsed {
+    display: none;
+}
+
+.note-in-tree {
+    padding: 4px 8px 4px 30px;
+    font-size: 0.9rem;
+    color: #555;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.note-in-tree:hover {
+    background-color: #f8f9fa;
+}
+
+.note-in-tree i {
+    margin-right: 8px;
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+.note-in-tree a {
+    color: #333;
+    text-decoration: none;
+}
+
+.note-in-tree a:hover {
+    color: #0d6efd;
+}
+
+/* Стили для панелей */
+.col-md-3 .card {
+    position: sticky;
+    top: 20px;
+}
+
+/* Badge с количеством заметок */
+.badge.bg-secondary {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+}

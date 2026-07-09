@@ -43,7 +43,48 @@ def folder_list(request, folder_id=None):
     })
 
 @login_required
+def tree_view(request):
+    def build_tree(parent=None):
+        folders = Folder.objects.filter(parent=parent, owner=request.user)
+        tree = []
+        for folder in folders:
+            tree.append({
+                'folder': folder,
+                'children': build_tree(folder),
+                'notes': Note.objects.filter(folder=folder, owner=request.user)
+            })
+        return tree
+    tree = build_tree()
+    root_notes = Note.objects.filter(folder=None, owner=request.user)
+
+    return render(request, 'mainnotes/tree_view.html', {
+        'tree': tree,
+        'root_notes': root_notes,
+    })
+
+@login_required
+def folder_tree(request):
+    root_folders = Folder.objects.filter(parent = None, owner=request.user)
+    return render(request, 'mainnotes/folder_tree.html', {
+        'root_folders': root_folders,
+    })
+
+@login_required
+def get_folder_tree(user, parent = None):
+    folders = Folder.objects.filter(owner=user, parent=parent)
+    tree = []
+    for folder in folders:
+        tree.append({
+            'folder': folder,
+            'children': get_folder_tree(user, folder),
+            'notes': Note.objects.filter(folder=folder, owner=user)
+        })
+    return tree
+
+@login_required
 def folder_create(request, parent_id=None):
+    if not parent_id:
+        parent_id = request.GET.get('parent')
     if request.method == 'POST':
         name = request.POST.get('name')
         parent = None
@@ -91,6 +132,8 @@ def note_detail(request, note_id):
 
 @login_required
 def note_create(request, folder_id=None):
+    if not folder_id:
+        folder_id = request.GET.get('folder')
     if request.method == 'POST':
         title = request.POST.get('title')
         content = request.POST.get('content')

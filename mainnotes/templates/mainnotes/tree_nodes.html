@@ -1,0 +1,39 @@
+{% for node in nodes %}
+    <li>
+        <!-- Папка -->
+        <div class="tree-item folder-item">
+            <span class="tree-icon">
+                <i class="fas fa-folder"></i>
+            </span>
+            <a href="{% url 'mainnotes:folder_list' node.folder.id %}" class="tree-name">
+                {{ node.folder.name }}
+            </a>
+            <span class="badge bg-secondary">{{ node.notes|length }} notes</span>
+        </div>
+
+        <!-- Заметки внутри папки -->
+        {% if node.notes %}
+            <ul class="tree-children">
+                {% for note in node.notes %}
+                    <li>
+                        <div class="tree-item note-item">
+                            <span class="tree-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </span>
+                            <a href="{% url 'mainnotes:note_detail' note.id %}" class="tree-name">
+                                {{ note.title }}
+                            </a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <!-- Дочерние папки -->
+        {% if node.children %}
+            <ul class="tree-children">
+                {% include 'mainnotes/tree_nodes.html' with nodes=node.children %}
+            </ul>
+        {% endif %}
+    </li>
+{% endfor %}

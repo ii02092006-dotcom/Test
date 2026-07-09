@@ -1,0 +1,137 @@
+{% extends 'mainnotes/base.html' %}
+
+{% block title %}Tree View{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2><i class="fas fa-sitemap"></i> Folder Tree</h2>
+        <p class="text-muted">Complete structure of your folders and notes</p>
+        <hr>
+
+        <div class="tree-container">
+            <ul class="tree-list">
+                <li>
+                    <!-- ROOT - теперь кликабельный -->
+                    <div class="tree-item folder-item">
+                        <span class="tree-icon">
+                            <i class="fas fa-home text-primary"></i>
+                        </span>
+                        <a href="{% url 'mainnotes:folder_list' %}" class="tree-name fw-bold">
+                            Root
+                        </a>
+                        <span class="badge bg-secondary">{{ root_notes|length }} notes</span>
+                    </div>
+
+                    <!-- Заметки в корне (без папки) -->
+                    {% if root_notes %}
+                        <ul class="tree-children">
+                            {% for note in root_notes %}
+                                <li>
+                                    <div class="tree-item note-item">
+                                        <span class="tree-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </span>
+                                        <a href="{% url 'mainnotes:note_detail' note.id %}" class="tree-name">
+                                            {{ note.title }}
+                                        </a>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <!-- Папки и их содержимое -->
+                    {% if tree %}
+                        <ul class="tree-children">
+                            {% include 'mainnotes/tree_nodes.html' with nodes=tree %}
+                        </ul>
+                    {% endif %}
+
+                    <!-- Если ничего нет -->
+                    {% if not tree and not root_notes %}
+                        <div class="alert alert-info mt-2">
+                            <i class="fas fa-info-circle"></i> You don't have any folders or notes yet.
+                            <a href="{% url 'mainnotes:folder_create' %}">Create your first folder</a> or
+                            <a href="{% url 'mainnotes:note_create' %}">create a note</a>.
+                        </div>
+                    {% endif %}
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tree-container {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+    }
+
+    .tree-list,
+    .tree-children {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .tree-children {
+        padding-left: 30px;
+        border-left: 2px dashed #dee2e6;
+        margin-left: 15px;
+    }
+
+    .tree-item {
+        display: flex;
+        align-items: center;
+        padding: 6px 12px;
+        margin: 2px 0;
+        border-radius: 6px;
+        transition: background-color 0.15s;
+    }
+
+    .tree-item:hover {
+        background-color: #f0f0f0;
+    }
+
+    .tree-icon {
+        width: 28px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .tree-item .tree-name {
+        margin-left: 8px;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .tree-item .tree-name:hover {
+        color: #0d6efd;
+        text-decoration: underline;
+    }
+
+    .tree-item .badge {
+        margin-left: 10px;
+        font-size: 0.65rem;
+    }
+
+    .tree-item.folder-item .tree-icon {
+        color: #f1c40f;
+    }
+
+    .tree-item.note-item .tree-icon {
+        color: #7f8c8d;
+        font-size: 0.85rem;
+    }
+
+    .tree-item.note-item {
+        padding-left: 0px;
+    }
+
+    .tree-item .text-primary {
+        color: #0d6efd !important;
+    }
+</style>
+{% endblock %}
